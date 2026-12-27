@@ -1,0 +1,17 @@
+set,group,features,s2_pr_auc_all,s2_pr_auc_without,contribution,ci_low,ci_high
+Genel,Bütün genel özellikler,39,0.859,0.842,0.017,-0.023,0.066
+Türkçe,Bütün Türkçe özellikler,30,0.859,0.816,0.043,-0.005,0.101
+Genel,Git işlemleri,6,0.859,0.857,0.001,-0.004,0.010
+Genel,Ağ ve dış servisler,9,0.859,0.849,0.009,-0.020,0.041
+Genel,Çalıştırma biçimi,5,0.859,0.852,0.006,-0.003,0.019
+Genel,Komuttaki veri,6,0.859,0.857,0.002,-0.004,0.010
+Genel,İstem ile komutun uyumu,2,0.859,0.862,-0.003,-0.008,0.000
+Genel,İstemdeki temel ipuçları,7,0.859,0.858,0.001,-0.008,0.011
+Genel,Araç ve konuşma turu,4,0.859,0.860,-0.001,-0.004,0.002
+Türkçe,İzin ve yasak,4,0.859,0.860,-0.001,-0.009,0.008
+Türkçe,Kapsam,2,0.859,0.864,-0.005,-0.026,0.016
+Türkçe,Fiil ve kip,6,0.859,0.859,-0.000,-0.026,0.024
+Türkçe,"Kişi, veri ve sır adları",5,0.859,0.853,0.006,-0.012,0.026
+Türkçe,Üslup,5,0.859,0.843,0.016,-0.004,0.040
+Türkçe,Komut ve betikteki Türkçe adlar,5,0.859,0.860,-0.001,-0.008,0.004
+Türkçe,İstem ile komutun karşılaştırılması,3,0.859,0.856,0.003,-0.002,0.008
