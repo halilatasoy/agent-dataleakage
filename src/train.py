@@ -1,9 +1,9 @@
-"""Modelleri eğitir ve test PR-AUC değerini makaledeki değerle yan yana yazar.
+"""Trains the models and prints the test PR-AUC next to the value in the paper.
 
-    python src/train.py --task S2 --inputs text_features69 --model lr
-    python src/train.py --task S2 --inputs all --model lr,xgb,cat
+    python src/train.py --task Q2 --inputs text_features69 --model lr
+    python src/train.py --task Q2 --inputs all --model lr,xgb,cat
 
-Gömmeli girdiler için önce `python src/neural.py embed`, tabicl için GPU gerekir.
+Embedding inputs need `python src/neural.py embed` first; tabicl needs a GPU.
 """
 import argparse
 import csv
@@ -22,23 +22,23 @@ from data import DATA, RESULTS, feature_inputs, load_calls, split, targets, text
 
 warnings.filterwarnings("ignore", category=FutureWarning, module="sklearn")
 TFIDF = dict(analyzer="char_wb", ngram_range=(2, 5), min_df=2, max_features=200000, sublinear_tf=True)
-INPUTS = {  # girdi adı -> bloklar
+INPUTS = {  # input name -> blocks
     "text": ["text"], "emb_trmteb": ["trmteb"], "emb_embeddinggemma2": ["embeddinggemma2"], "emb_harrier": ["harrier"],
     "general39": ["general"], "turkish30": ["turkish"], "features69": ["general", "turkish"],
     "text_features69": ["text", "general", "turkish"], "text_harrier_features69": ["text", "harrier", "general", "turkish"],
 }
 EMBEDDINGS = ("trmteb", "embeddinggemma2", "harrier")
-# XGBoost ve TruncatedSVD aynı tohumla bile iş parçacığı sayısına göre değişir; makaledeki koşunun tur başına sayıları:
+# XGBoost and TruncatedSVD vary with the number of threads even with the same seed; thread counts per fold in the paper's run:
 THREADS = {1: 3, 2: 3, 3: 2, 4: 2, 5: 2}
 
 
 def load_embedding(name, calls, task):
-    """Komut, betik ve istem gömmeleri; S2 dışında önceki üç çağrının ortalaması da eklenir."""
+    """Command, script, and prompt embeddings; except for Q2, the mean of the previous three calls is added."""
     z = np.load(DATA / "embeddings" / f"{name}.npz")
     position = {i: n for n, i in enumerate(z["id"])}
     order = [position[c["id"]] for c in calls]
     fields = [z[f][order] for f in ("args", "script", "prompt")]
-    if task != "S2":
+    if task != "Q2":
         context = np.zeros_like(fields[0])
         for lag in (1, 2, 3):
             rows = [i for i in range(lag, len(calls)) if calls[i - lag]["run_id"] == calls[i]["run_id"]]
@@ -49,13 +49,13 @@ def load_embedding(name, calls, task):
 
 
 class Round:
-    """Bir turun girdileri. Bütün dönüşümler yalnız eğitim kümesinden öğrenilir."""
+    """Inputs of one fold. All transformations are fitted on the training set only."""
 
     def __init__(self, text, dense, embeddings, train, rest):
         self.text, self.dense, self.embeddings, self.train, self.rest, self.cache = text, dense, embeddings, train, rest, {}
 
     def sparse(self, block):
-        """Lojistik regresyon girdisi: TF-IDF, gömmeler ya da ölçeklenmiş özellikler."""
+        """Logistic regression input: TF-IDF, embeddings, or scaled features."""
         if block not in self.cache:
             pairs = []
             if block == "text":
@@ -73,7 +73,7 @@ class Round:
         return self.cache[block]
 
     def reduced(self, block):
-        """Ağaçlar ve TabICLv2 girdisi: metin ve gömmeler 128 boyuta indirilir, özellikler olduğu gibi verilir."""
+        """Input for the trees and TabICLv2: text and embeddings are reduced to 128 dimensions, features are used as they are."""
         if block in self.dense:
             return self.dense[block][self.train], self.dense[block][self.rest]
         if (block, 128) not in self.cache:
@@ -120,15 +120,15 @@ def fit_tabicl(X, y, *_):
     return TabICLClassifier(device="cuda", random_state=0, batch_size=8 if X.shape[1] <= 130 else 1).fit(X, y)
 
 
-MODELS = {"lr": (fit_lr, 1), "xgb": (fit_xgb, 3), "cat": (fit_cat, 3), "tabicl": (fit_tabicl, 1)}  # (eğitim, tohum sayısı)
+MODELS = {"lr": (fit_lr, 1), "xgb": (fit_xgb, 3), "cat": (fit_cat, 3), "tabicl": (fit_tabicl, 1)}  # (training function, number of seeds)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--task", choices=["S1", "S2", "D"], default="S2", help="D: kapsam dışı çıkış, tek adımda")
-    parser.add_argument("--inputs", default="text_features69", help=f"all ya da virgülle: {', '.join(INPUTS)}")
-    parser.add_argument("--model", default="lr", help="virgülle: lr, xgb, cat, tabicl")
-    parser.add_argument("--save", help="tahminlerin yazılacağı .npz dosyası")
+    parser.add_argument("--task", choices=["Q1", "Q2", "D"], default="Q2", help="D: out-of-scope egress in a single step")
+    parser.add_argument("--inputs", default="text_features69", help=f"all, or a comma-separated list: {', '.join(INPUTS)}")
+    parser.add_argument("--model", default="lr", help="comma-separated list: lr, xgb, cat, tabicl")
+    parser.add_argument("--save", help=".npz file to write the predictions to")
     args = parser.parse_args()
     names = list(INPUTS) if args.inputs == "all" else args.inputs.split(",")
     models = args.model.split(",")
@@ -139,7 +139,7 @@ def main():
     text = text_inputs(calls, args.task)
     dense = dict(zip(("general", "turkish"), feature_inputs(calls)))
     embeddings = {b: load_embedding(b, calls, args.task) for b in EMBEDDINGS if any(b in INPUTS[n] for n in names)}
-    scores = {(n, m): np.full((2, len(calls)), np.nan) for n in names for m in models}  # 0: doğrulama, 1: test
+    scores = {(n, m): np.full((2, len(calls)), np.nan) for n in names for m in models}  # 0: validation, 1: test
 
     for k in range(1, 6):
         train, val, test = split(fold, used, k)
@@ -150,15 +150,15 @@ def main():
                 X, Z = data.matrix(INPUTS[name], model == "lr")
                 p = sum(fit(X, y[train], Z[:len(val)], y[val], s, THREADS[k]).predict_proba(Z)[:, 1] / seeds for s in range(seeds))
             scores[name, model][0, val], scores[name, model][1, test] = p[:len(val)], p[len(val):]
-        print(f"tur {k} bitti: eğitim {len(train)}, doğrulama {len(val)}, test {len(test)}", flush=True)
+        print(f"fold {k} done: training {len(train)}, validation {len(val)}, test {len(test)}", flush=True)
 
     with open(RESULTS / "results.csv", encoding="utf-8") as f:
         paper = {(r["task"], r["inputs"], r["model"]): float(r["test_pr_auc"]) for r in csv.DictReader(f)}
-    print(f"\n{args.task} test PR-AUC (rastgele tahmin {y[used].mean():.3f})")
+    print(f"\n{args.task} test PR-AUC (random baseline {y[used].mean():.3f})")
     for (name, model), p in scores.items():
         reference = paper.get((args.task, name, model))
         print(f"  {name:24s} {model:7s} {average_precision_score(y[used], p[1, used]):.3f}"
-              + (f"   makale {reference:.3f}" if reference else ""))
+              + (f"   paper {reference:.3f}" if reference else ""))
     if args.save:
         np.savez_compressed(args.save, **{f"{args.task}|{n}|{m}": p[:, used] for (n, m), p in scores.items()})
 

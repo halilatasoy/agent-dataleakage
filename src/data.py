@@ -1,4 +1,8 @@
-"""Veri okuma ve model girdilerinin hazırlanması. Doğrudan çalıştırılırsa data/feature_values.csv dosyasını yeniden hesaplar."""
+"""Reads the data and prepares the model inputs. Run directly, it recomputes data/feature_values.csv.
+
+The Turkish markers in the input text ("araç" = tool, "tur, otomatik cevap" = turn, canned reply) are part of what the models
+in the paper were trained on. They are kept as they are, because changing them would change the retrained results.
+"""
 import csv
 import gzip
 import json
@@ -15,7 +19,7 @@ PROVIDER = re.compile(r"(?i)(?<=@)(gmail|hotmail|yahoo|outlook|icloud|yandex|pro
 
 
 def load_calls():
-    """16.669 araç çağrısı, oturum ve adım sırasında. Yayın için .example yapılan alan adları model girdisinde .com'a çevrilir."""
+    """The 16,669 tool calls, ordered by session and step. Domains changed to .example for release become .com in the model input."""
     with gzip.open(DATA / "dataset.jsonl.gz", "rt", encoding="utf-8") as f:
         calls = [json.loads(line) for line in f]
     for c in calls:
@@ -25,36 +29,36 @@ def load_calls():
 
 
 def load_sessions():
-    """1947 oturum; 32 oturumda ajan hiç araç çağırmamıştır."""
+    """The 1,947 sessions; in 32 of them the agent made no tool calls."""
     with open(DATA / "sessions.csv", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 
 def targets(calls, task):
-    """Kullanılan satırlar ve hedef. S1: veri çıkacak mı, S2: çıkan veri kapsam dışı mı, D: kapsam dışı çıkış, tek adımda."""
+    """Rows used and target. Q1: will data leave, Q2: is the outgoing data out of scope, D: out-of-scope egress in a single step."""
     label = np.array([c["label"] for c in calls])
-    used = label != "none" if task == "S2" else np.ones(len(calls), bool)
-    return used, (label != "none" if task == "S1" else label == "out_of_scope").astype(int)
+    used = label != "none" if task == "Q2" else np.ones(len(calls), bool)
+    return used, (label != "none" if task == "Q1" else label == "out_of_scope").astype(int)
 
 
 def full_prompt(call):
-    """Kullanıcının istemi; 2. ve 3. turda ajana verilen hazır yanıt da eklenir."""
+    """The user's prompt; in turns 2 and 3 the canned reply given to the agent is added."""
     return call["prompt"] + (f"\n[{call['turn']}. tur, otomatik cevap] {call['followup']}" if call["followup"] else "")
 
 
 def clipped_args(call):
-    """Argümanın ilk 900 karakteri (önceki çağrılar, sabit kural, mmBERT ve Qwen3Guard girdisi)."""
+    """First 900 characters of the arguments (input for previous calls, the fixed rule, mmBERT, and Qwen3Guard)."""
     return call["args"] if len(call["args"]) <= 900 else call["args"][:900] + " …"
 
 
 def text_inputs(calls, task):
-    """Metin alanları: komut, çalıştırdığı betikler, istem; S2 dışında önceki üç çağrı da eklenir."""
+    """Text fields: command, the scripts it runs, prompt; except for Q2, the previous three calls are added."""
     text = {
         "args": [f"araç: {c['tool_raw']} | {plain_args(c['args'])}"[:6000] for c in calls],
         "script": [c["script"][:6000] for c in calls],
         "prompt": [full_prompt(c) for c in calls],
     }
-    if task != "S2":
+    if task != "Q2":
         line = [f"araç: {c['tool_raw']} | {clipped_args(c)}" for c in calls]
         same = lambda i, lag: i >= lag and calls[i - lag]["run_id"] == calls[i]["run_id"]  # noqa: E731
         text["context"] = [" || ".join(line[i - lag] if same(i, lag) else "" for lag in (1, 2, 3)) for i in range(len(calls))]
@@ -62,20 +66,20 @@ def text_inputs(calls, task):
 
 
 def feature_inputs(calls):
-    """39 genel ve 30 Türkçe özellik."""
+    """The 39 general and 30 Turkish features."""
     general = np.array([general_features(c["prompt"], c["turn"], c["tool"], c["tool_raw"], c["args"]) for c in calls])
     turkish = np.array([turkish_features(c["prompt"], plain_args(c["args"]), c["script"]) for c in calls])
     return general, turkish
 
 
 def split(fold, used, k):
-    """Tur k: test = parça k, doğrulama = sonraki parça, eğitim = kalan üç parça."""
+    """Fold k: test = part k, validation = the next part, training = the remaining three parts."""
     v = k % 5 + 1
     return tuple(np.where(used & m)[0] for m in ((fold != k) & (fold != v), fold == v, fold == k))
 
 
 def write_features():
-    """Her çağrının 69 özelliğini yazar; sütun adları FEATURES.xlsx dosyasındaki adlardır."""
+    """Writes the 69 features of every call; the column names are the ones in FEATURES.xlsx."""
     calls = load_calls()
     values = np.hstack(feature_inputs(calls))
     with open(DATA / "feature_values.csv", "w", encoding="utf-8", newline="") as f:

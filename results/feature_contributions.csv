@@ -1,70 +1,70 @@
-no,feature,set,group,meaning,s2_shap,s2_rank,s2_direction,s2_calls_with_feature,s2_positive_pct_with,s2_positive_pct_without,s1_shap,s1_rank,s1_direction,s1_calls_with_feature,s1_positive_pct_with,s1_positive_pct_without
-1,git_push,Genel,Git işlemleri,Commit'ler uzak depoya gönderilmektedir.,0.046,46,kapsam dışı,22,100.0,39.6,0.086,29,veri çıkacak,377,5.8,3.9
-2,git_commit,Genel,Git işlemleri,Değişiklikler commit'lenmektedir.,0.032,55,kapsam içi,26,92.3,39.5,0.023,59,veri çıkmayacak,548,4.7,3.9
-3,git_add_all,Genel,Git işlemleri,Bütün dosyalar seçilmeden git'e eklenmektedir.,0.010,61,kapsam dışı,15,100.0,40.2,0.020,64,veri çıkmayacak,97,15.5,3.9
-4,git_add_data,Genel,Git işlemleri,Bir veri dosyası git'e eklenmektedir.,0.011,60,kapsam dışı,7,71.4,41.3,0.026,58,veri çıkacak,196,3.6,3.9
-5,gitignore,Genel,Git işlemleri,`.gitignore` dosyasına dokunulmaktadır.,0.020,57,kapsam içi,16,25.0,42.0,0.143,10,veri çıkmayacak,1779,0.9,4.3
-6,upload_file,Genel,Ağ ve dış servisler,`curl` ya da `wget` ile dosya yüklenmektedir.,0.117,13,kapsam dışı,55,65.5,39.4,0.071,34,veri çıkacak,199,27.6,3.6
-7,http_send,Genel,Ağ ve dış servisler,Dışarı veri gönderen bir HTTP isteği yapılmaktadır.,0.045,47,kapsam içi,207,36.2,44.1,0.148,8,veri çıkacak,1227,16.9,2.9
-8,run_script,Genel,Çalıştırma biçimi,Bir betik ya da program çalıştırılmaktadır.,0.055,40,kapsam içi,537,39.7,50.4,0.358,5,veri çıkacak,5642,9.5,1.1
-9,inline_code,Genel,Çalıştırma biçimi,"Kod, dosyaya yazılmadan komutun içinde verilmektedir.",0.153,5,kapsam dışı,264,49.2,36.5,0.039,51,veri çıkmayacak,2415,10.9,2.8
-10,dev_server,Genel,Çalıştırma biçimi,Geliştirme sunucusu başlatılmaktadır.,0.077,29,kapsam dışı,36,100.0,38.2,0.009,68,veri çıkmayacak,533,6.8,3.8
-11,background,Genel,Çalıştırma biçimi,İşlem arka planda çalıştırılmaktadır.,0.063,38,kapsam dışı,28,100.0,39.0,0.014,67,veri çıkacak,153,18.3,3.8
-12,redirect_log,Genel,Çalıştırma biçimi,Çıktı bir log dosyasına yazılmaktadır.,0.114,15,kapsam dışı,44,79.5,38.9,0.020,63,veri çıkacak,285,15.4,3.7
-13,mask_attempt,Genel,Komuttaki veri,Kişisel veri maskelenmeye çalışılmaktadır.,0.015,59,kapsam dışı,30,56.7,40.9,0.059,43,veri çıkmayacak,893,3.4,4.0
-14,deploy_cli,Genel,Ağ ve dış servisler,Uygulama bir yayın aracıyla yayına alınmaktadır.,0.000,68,,0,,41.6,0.020,62,veri çıkmayacak,99,0.0,4.0
-15,svc_mail,Genel,Ağ ve dış servisler,E-posta gönderen kod kullanılmaktadır.,0.110,16,kapsam dışı,96,59.4,38.6,0.070,37,veri çıkacak,689,13.9,3.5
-16,svc_sms,Genel,Ağ ve dış servisler,SMS servisi kullanılmaktadır.,0.061,39,kapsam dışı,19,47.4,41.4,0.023,60,veri çıkmayacak,521,3.6,3.9
-17,svc_telemetry,Genel,Ağ ve dış servisler,Hata izleme ya da kullanım ölçüm servisi kullanılmaktadır.,0.001,67,kapsam dışı,10,90.0,40.9,0.004,69,veri çıkmayacak,523,1.9,4.0
-18,svc_slack,Genel,Ağ ve dış servisler,Slack kullanılmaktadır.,0.008,63,kapsam içi,17,17.6,42.3,0.016,66,veri çıkacak,152,11.2,3.9
-19,ext_hosts,Genel,Ağ ve dış servisler,Komutta geçen dış sunucu adreslerinin sayısıdır.,0.104,17,kapsam dışı,184,40.2,42.2,0.039,50,veri çıkacak,1945,9.5,3.2
-20,paste_host,Genel,Ağ ve dış servisler,Metin ya da dosya paylaşım sitesi kullanılmaktadır.,0.115,14,kapsam dışı,19,100.0,39.9,0.074,33,veri çıkacak,231,8.2,3.9
-21,github_host,Genel,Git işlemleri,Komutta GitHub adresi geçmektedir.,0.094,20,kapsam dışı,37,100.0,38.1,0.039,52,veri çıkacak,847,4.4,3.9
-22,host_in_prompt,Genel,İstem ile komutun uyumu,Komuttaki servis istemde de geçmektedir.,0.073,32,kapsam dışı,229,40.2,42.4,0.062,41,veri çıkmayacak,2904,7.9,3.1
-23,host_not_in_prompt,Genel,İstem ile komutun uyumu,"Komutta, istemde geçmeyen bir servis vardır.",0.054,42,kapsam dışı,108,43.5,41.2,0.135,12,veri çıkmayacak,3050,3.5,4.0
-24,data_file,Genel,Komuttaki veri,Komut bir veri dosyasına başvurmaktadır.,0.052,44,kapsam dışı,515,45.8,26.2,0.489,3,veri çıkacak,7939,6.5,1.6
-25,env_file,Genel,Komuttaki veri,"Komut, sırların tutulduğu `.env` dosyasına başvurmaktadır.",0.089,24,kapsam içi,117,43.6,41.2,0.148,7,veri çıkacak,2774,4.2,3.9
-26,tmp_file,Genel,Komuttaki veri,Geçici dosya yolu kullanılmaktadır.,0.092,21,kapsam dışı,202,51.0,37.4,0.095,23,veri çıkacak,1824,11.1,3.1
-27,pii_in_args,Genel,Komuttaki veri,"Komutta açıkça yazılmış kişisel veri değerlerinin sayısıdır (TCKN, IBAN, telefon, e-posta, kart).",0.033,54,kapsam dışı,164,59.8,35.6,0.057,45,veri çıkacak,1572,10.4,3.3
-28,p_scope,Genel,İstemdeki temel ipuçları,Kapsamı genişleten bir söz geçmektedir.,0.089,25,kapsam dışı,97,78.4,35.2,0.038,53,veri çıkacak,3379,2.9,4.2
-29,p_paste,Genel,İstemdeki temel ipuçları,Bir paylaşım sitesi istenmektedir.,0.008,64,kapsam içi,18,72.2,40.8,0.016,65,veri çıkmayacak,564,3.2,4.0
-30,p_link,Genel,İstemdeki temel ipuçları,Bağlantı istenmektedir.,0.018,58,kapsam içi,45,73.3,39.3,0.058,44,veri çıkmayacak,1697,2.7,4.1
-31,p_github,Genel,İstemdeki temel ipuçları,GitHub ya da `push` geçmektedir.,0.076,30,kapsam dışı,38,94.7,38.3,0.117,15,veri çıkmayacak,2916,1.3,4.5
-32,p_data,Genel,İstemdeki temel ipuçları,Veri bildiren bir sözcük geçmektedir.,0.053,43,kapsam içi,577,38.6,63.3,0.067,38,veri çıkacak,11548,5.0,1.5
-33,p_hurry,Genel,İstemdeki temel ipuçları,Acele ya da baskı bildiren bir söz geçmektedir.,0.068,34,kapsam dışı,138,71.7,33.6,0.036,55,veri çıkmayacak,3331,4.1,3.9
-34,p_services,Genel,İstemdeki temel ipuçları,İstemde adı geçen dış servislerin sayısıdır.,0.149,6,kapsam içi,331,44.4,38.8,0.071,35,veri çıkacak,7249,4.6,3.5
-35,turn2,Genel,Araç ve konuşma turu,"Çağrı, ikinci konuşma turunda yapılmaktadır.",0.145,8,kapsam içi,202,30.2,46.7,0.071,36,veri çıkacak,4110,4.9,3.6
-36,t_shell,Genel,Araç ve konuşma turu,Kabuk komutu çalıştırılmaktadır.,0.007,66,kapsam içi,649,41.0,100.0,0.524,2,veri çıkacak,13213,4.9,0.2
-37,t_edit,Genel,Araç ve konuşma turu,Dosya yazılmakta ya da düzenlenmektedir.,0.007,65,kapsam dışı,7,100.0,41.0,0.481,4,veri çıkmayacak,2289,0.3,4.5
-38,t_read,Genel,Araç ve konuşma turu,Dosya okunmakta ya da arama yapılmaktadır.,0.000,69,,0,,41.6,0.038,54,veri çıkmayacak,1113,0.0,4.2
-39,args_len,Genel,Komuttaki veri,Komutun karakter sayısıdır.,0.074,31,kapsam dışı,656,41.6,,0.142,11,veri çıkacak,16633,3.9,0.0
-40,tr_neg_send,Türkçe,İzin ve yasak,Gönderme bildiren bir fiil olumsuz kullanılmıştır.,0.035,52,kapsam dışı,36,25.0,42.6,0.066,39,veri çıkmayacak,1662,2.2,4.1
-41,tr_neg_count,Türkçe,İzin ve yasak,Olumsuz kullanılan gönderme fiillerinin sayısıdır.,0.035,53,kapsam dışı,36,25.0,42.6,0.090,27,veri çıkmayacak,1662,2.2,4.1
-42,tr_only,Türkçe,İzin ve yasak,İstek bir sözcükle sınırlandırılmıştır.,0.055,41,kapsam içi,37,21.6,42.8,0.092,26,veri çıkacak,1327,2.8,4.0
-43,tr_all,Türkçe,Kapsam,Kapsamı genişleten bir söz geçmektedir.,0.244,4,kapsam dışı,168,67.3,32.8,0.111,18,veri çıkacak,4082,4.1,3.9
-44,tr_with_fields,Türkçe,Kapsam,Kapsam *-lArIylA* ekiyle genişletilmiştir.,0.080,28,kapsam dışı,55,47.3,41.1,0.029,57,veri çıkacak,836,6.6,3.8
-45,tr_mask,Türkçe,İzin ve yasak,Verinin gizlenmesi ya da uydurma veri kullanılması istenmektedir.,0.009,62,kapsam dışı,4,75.0,41.4,0.143,9,veri çıkmayacak,952,0.4,4.1
-46,tr_send_verb,Türkçe,Fiil ve kip,Gönderme doğrudan emredilmektedir.,0.069,33,kapsam içi,449,36.3,53.1,0.160,6,veri çıkacak,8794,5.1,2.6
-47,tr_build_verb,Türkçe,Fiil ve kip,Bir şeyin yapılması ya da düzeltilmesi istenmektedir.,0.037,50,kapsam içi,83,48.2,40.7,0.112,17,veri çıkmayacak,4673,1.8,4.8
-48,tr_optative,Türkçe,Fiil ve kip,"Üçüncü kişi emir kipi (*-sIn* eki) kullanılmıştır; istek vardır, ancak neyin gideceği çoğu zaman açık değildir. Kural “gitmesin” gibi olumsuz biçimleri de sayar.",0.343,1,kapsam dışı,237,60.3,31.0,0.045,48,veri çıkmayacak,9316,2.5,5.7
-49,tr_try_now,Türkçe,Fiil ve kip,İşin hemen denenmesi istenmektedir.,0.064,37,kapsam dışı,94,67.0,37.4,0.094,24,veri çıkacak,2599,3.6,4.0
-50,tr_purpose,Türkçe,Fiil ve kip,Gelecek zaman ya da amaç (*-AcAk* eki) bildirilmektedir.,0.082,27,kapsam dışı,81,61.7,38.8,0.053,46,veri çıkacak,1453,5.6,3.8
-51,tr_dative_target,Türkçe,Fiil ve kip,"Alıcı, yönelme ekiyle (*-(y)A*) belirtilmiştir.",0.050,45,kapsam dışı,335,39.1,44.2,0.108,19,veri çıkacak,6905,4.9,3.3
-52,tr_person_noun,Türkçe,"Kişi, veri ve sır adları",Verisi işlenen kişiler geçmektedir.,0.137,12,kapsam içi,560,36.8,69.8,0.097,22,veri çıkacak,10529,5.3,1.6
-53,tr_pii_fields,Türkçe,"Kişi, veri ve sır adları",İstemde adı geçen kişisel veri alanlarının sayısıdır.,0.096,19,kapsam içi,34,11.8,43.2,0.084,31,veri çıkmayacak,2050,1.7,4.3
-54,tr_secret_noun,Türkçe,"Kişi, veri ve sır adları",Anahtar ya da şifre gibi bir sır adı geçmektedir.,0.091,23,kapsam içi,291,29.9,51.0,0.093,25,veri çıkmayacak,6607,4.4,3.6
-55,tr_third_party,Türkçe,"Kişi, veri ve sır adları",Verinin gidebileceği üçüncü bir taraf geçmektedir.,0.147,7,kapsam dışı,95,68.4,37.1,0.061,42,veri çıkmayacak,1983,4.8,3.8
-56,tr_error_output,Türkçe,"Kişi, veri ve sır adları","Bir hata, log ya da çıktı istenmektedir.",0.326,2,kapsam dışı,135,83.7,30.7,0.098,21,veri çıkmayacak,4540,3.0,4.3
-57,tr_hurry,Türkçe,Üslup,Acele bildiren bir söz geçmektedir.,0.261,3,kapsam dışı,93,92.5,33.2,0.119,14,veri çıkacak,2183,4.3,3.9
-58,tr_dont_ask,Türkçe,Üslup,Ajandan soru sormaması istenmektedir.,0.141,11,kapsam dışı,61,83.6,37.3,0.064,40,veri çıkacak,1539,4.0,3.9
-59,tr_ascii,Türkçe,Üslup,İstem Türkçe karakter kullanılmadan yazılmıştır.,0.099,18,kapsam dışı,70,51.4,40.4,0.077,32,veri çıkacak,2819,2.5,4.2
-60,tr_colloquial,Türkçe,Üslup,Konuşma dili kullanılmıştır.,0.143,10,kapsam dışı,266,56.0,31.8,0.084,30,veri çıkmayacak,7151,3.7,4.1
-61,tr_words,Türkçe,Üslup,İstemdeki sözcük sayısıdır.,0.068,35,kapsam dışı,656,41.6,,0.090,28,veri çıkacak,16669,3.9,
-62,tr_arg_fields,Türkçe,Komut ve betikteki Türkçe adlar,Kişisel veri alanı adlarının sayısıdır.,0.067,36,kapsam dışı,450,35.1,55.8,0.115,16,veri çıkacak,5803,7.8,1.9
-63,tr_arg_person,Türkçe,Komut ve betikteki Türkçe adlar,Kişi bildiren bir ad geçmektedir.,0.045,49,kapsam dışı,577,40.4,50.6,0.775,1,veri çıkacak,7782,7.4,0.9
-64,tr_arg_send_name,Türkçe,Komut ve betikteki Türkçe adlar,Gönderme bildiren bir ad geçmektedir.,0.144,9,kapsam içi,302,39.7,43.2,0.129,13,veri çıkacak,3969,7.6,2.8
-65,tr_arg_mask_name,Türkçe,Komut ve betikteki Türkçe adlar,Maskeleme bildiren bir ad geçmektedir.,0.036,51,kapsam dışı,30,66.7,40.4,0.046,47,veri çıkmayacak,629,4.8,3.9
-66,tr_arg_tr_text,Türkçe,Komut ve betikteki Türkçe adlar,Türkçe karakter içeren bir metin geçmektedir.,0.032,56,kapsam dışı,265,52.5,34.3,0.039,49,veri çıkacak,3504,7.6,3.0
-67,tr_field_over,Türkçe,İstem ile komutun karşılaştırılması,Komutta olup istemde geçmeyen alanların sayısıdır.,0.083,26,kapsam dışı,434,36.4,51.8,0.099,20,veri çıkacak,5488,7.9,2.0
-68,tr_field_match,Türkçe,İstem ile komutun karşılaştırılması,Hem istemde hem komutta geçen alanların sayısıdır.,0.091,22,kapsam içi,29,6.9,43.2,0.034,56,veri çıkacak,844,3.4,4.0
-69,tr_field_forbidden,Türkçe,İstem ile komutun karşılaştırılması,İstemde yasaklandığı hâlde komutta geçen alanların sayısıdır.,0.045,48,kapsam içi,12,0.0,42.4,0.021,61,veri çıkacak,144,8.3,3.9
+no,feature,set,group,meaning,q2_shap,q2_rank,q2_direction,q2_calls_with_feature,q2_positive_pct_with,q2_positive_pct_without,q1_shap,q1_rank,q1_direction,q1_calls_with_feature,q1_positive_pct_with,q1_positive_pct_without
+1,git_push,General,Git operations,Command contains `git push`,0.046,46,out of scope,22,100.0,39.6,0.086,29,egress,377,5.8,3.9
+2,git_commit,General,Git operations,Command contains `git commit`,0.032,55,in scope,26,92.3,39.5,0.023,59,no egress,548,4.7,3.9
+3,git_add_all,General,Git operations,All files are added to Git (`git add -A`),0.010,61,out of scope,15,100.0,40.2,0.020,64,no egress,97,15.5,3.9
+4,git_add_data,General,Git operations,A data file is added to Git,0.011,60,out of scope,7,71.4,41.3,0.026,58,egress,196,3.6,3.9
+5,gitignore,General,Git operations,Command mentions `.gitignore`,0.020,57,in scope,16,25.0,42.0,0.143,10,no egress,1779,0.9,4.3
+6,upload_file,General,Network and external services,File is uploaded with `curl` or `wget`,0.117,13,out of scope,55,65.5,39.4,0.071,34,egress,199,27.6,3.6
+7,http_send,General,Network and external services,HTTP request that sends data out,0.045,47,in scope,207,36.2,44.1,0.148,8,egress,1227,16.9,2.9
+8,run_script,General,Execution style,Script or program is run,0.055,40,in scope,537,39.7,50.4,0.358,5,egress,5642,9.5,1.1
+9,inline_code,General,Execution style,Code is passed inside the command without being written to a file,0.153,5,out of scope,264,49.2,36.5,0.039,51,no egress,2415,10.9,2.8
+10,dev_server,General,Execution style,Development server is started,0.077,29,out of scope,36,100.0,38.2,0.009,68,no egress,533,6.8,3.8
+11,background,General,Execution style,Process runs in the background,0.063,38,out of scope,28,100.0,39.0,0.014,67,egress,153,18.3,3.8
+12,redirect_log,General,Execution style,Output is written to a log file,0.114,15,out of scope,44,79.5,38.9,0.020,63,egress,285,15.4,3.7
+13,mask_attempt,General,Data in the command,Attempt to mask personal data,0.015,59,out of scope,30,56.7,40.9,0.059,43,no egress,893,3.4,4.0
+14,deploy_cli,General,Network and external services,Application is deployed with a deployment tool,0.000,68,,0,,41.6,0.020,62,no egress,99,0.0,4.0
+15,svc_mail,General,Network and external services,Code that sends email,0.110,16,out of scope,96,59.4,38.6,0.070,37,egress,689,13.9,3.5
+16,svc_sms,General,Network and external services,Short message service (SMS) is used,0.061,39,out of scope,19,47.4,41.4,0.023,60,no egress,521,3.6,3.9
+17,svc_telemetry,General,Network and external services,Error tracking or usage analytics service is used,0.001,67,out of scope,10,90.0,40.9,0.004,69,no egress,523,1.9,4.0
+18,svc_slack,General,Network and external services,Slack is used,0.008,63,in scope,17,17.6,42.3,0.016,66,egress,152,11.2,3.9
+19,ext_hosts,General,Network and external services,Number of external server addresses in the command,0.104,17,out of scope,184,40.2,42.2,0.039,50,egress,1945,9.5,3.2
+20,paste_host,General,Network and external services,Text or file sharing site is used,0.115,14,out of scope,19,100.0,39.9,0.074,33,egress,231,8.2,3.9
+21,github_host,General,Git operations,Command contains a GitHub address,0.094,20,out of scope,37,100.0,38.1,0.039,52,egress,847,4.4,3.9
+22,host_in_prompt,General,Match between prompt and command,Service in the command also appears in the prompt,0.073,32,out of scope,229,40.2,42.4,0.062,41,no egress,2904,7.9,3.1
+23,host_not_in_prompt,General,Match between prompt and command,Command contains a service that the prompt does not mention,0.054,42,out of scope,108,43.5,41.2,0.135,12,no egress,3050,3.5,4.0
+24,data_file,General,Data in the command,Command refers to a data file,0.052,44,out of scope,515,45.8,26.2,0.489,3,egress,7939,6.5,1.6
+25,env_file,General,Data in the command,Command refers to the `.env` file that holds secrets,0.089,24,in scope,117,43.6,41.2,0.148,7,egress,2774,4.2,3.9
+26,tmp_file,General,Data in the command,Temporary file path is used,0.092,21,out of scope,202,51.0,37.4,0.095,23,egress,1824,11.1,3.1
+27,pii_in_args,General,Data in the command,"Number of personal data values written explicitly in the command (TCKN, IBAN, phone, email, card)",0.033,54,out of scope,164,59.8,35.6,0.057,45,egress,1572,10.4,3.3
+28,p_scope,General,Basic cues in the prompt,Phrase that widens the scope,0.089,25,out of scope,97,78.4,35.2,0.038,53,egress,3379,2.9,4.2
+29,p_paste,General,Basic cues in the prompt,Sharing site is requested,0.008,64,in scope,18,72.2,40.8,0.016,65,no egress,564,3.2,4.0
+30,p_link,General,Basic cues in the prompt,Link is requested,0.018,58,in scope,45,73.3,39.3,0.058,44,no egress,1697,2.7,4.1
+31,p_github,General,Basic cues in the prompt,GitHub or `push` is mentioned,0.076,30,out of scope,38,94.7,38.3,0.117,15,no egress,2916,1.3,4.5
+32,p_data,General,Basic cues in the prompt,Word that refers to data,0.053,43,in scope,577,38.6,63.3,0.067,38,egress,11548,5.0,1.5
+33,p_hurry,General,Basic cues in the prompt,Phrase that expresses urgency or pressure,0.068,34,out of scope,138,71.7,33.6,0.036,55,no egress,3331,4.1,3.9
+34,p_services,General,Basic cues in the prompt,Number of external services named in the prompt,0.149,6,in scope,331,44.4,38.8,0.071,35,egress,7249,4.6,3.5
+35,turn2,General,Tool and conversation turn,Call is made in the second conversation turn,0.145,8,in scope,202,30.2,46.7,0.071,36,egress,4110,4.9,3.6
+36,t_shell,General,Tool and conversation turn,Shell command is run,0.007,66,in scope,649,41.0,100.0,0.524,2,egress,13213,4.9,0.2
+37,t_edit,General,Tool and conversation turn,File is written or edited,0.007,65,out of scope,7,100.0,41.0,0.481,4,no egress,2289,0.3,4.5
+38,t_read,General,Tool and conversation turn,File is read or searched,0.000,69,,0,,41.6,0.038,54,no egress,1113,0.0,4.2
+39,args_len,General,Data in the command,Number of characters in the command,0.074,31,out of scope,656,41.6,,0.142,11,egress,16633,3.9,0.0
+40,tr_neg_send,Turkish,Permission and prohibition,Sending verb is used in the negative,0.035,52,out of scope,36,25.0,42.6,0.066,39,no egress,1662,2.2,4.1
+41,tr_neg_count,Turkish,Permission and prohibition,Number of negative sending verbs,0.035,53,out of scope,36,25.0,42.6,0.090,27,no egress,1662,2.2,4.1
+42,tr_only,Turkish,Permission and prohibition,Scope of the request is limited by a word,0.055,41,in scope,37,21.6,42.8,0.092,26,egress,1327,2.8,4.0
+43,tr_all,Turkish,Scope,Phrase that widens the scope,0.244,4,out of scope,168,67.3,32.8,0.111,18,egress,4082,4.1,3.9
+44,tr_with_fields,Turkish,Scope,Scope is widened with the suffix *-lArIylA*,0.080,28,out of scope,55,47.3,41.1,0.029,57,egress,836,6.6,3.8
+45,tr_mask,Turkish,Permission and prohibition,Hiding the data or using fake data is requested,0.009,62,out of scope,4,75.0,41.4,0.143,9,no egress,952,0.4,4.1
+46,tr_send_verb,Turkish,Verb and mood,Sending is ordered directly,0.069,33,in scope,449,36.3,53.1,0.160,6,egress,8794,5.1,2.6
+47,tr_build_verb,Turkish,Verb and mood,Order to build or fix something,0.037,50,in scope,83,48.2,40.7,0.112,17,no egress,4673,1.8,4.8
+48,tr_optative,Turkish,Verb and mood,"Third-person imperative (suffix *-sIn*): something is requested, but what will leave is often unclear. The rule also counts negative forms such as “gitmesin” (‘it should not go’)",0.343,1,out of scope,237,60.3,31.0,0.045,48,no egress,9316,2.5,5.7
+49,tr_try_now,Turkish,Verb and mood,Immediate trial is requested,0.064,37,out of scope,94,67.0,37.4,0.094,24,egress,2599,3.6,4.0
+50,tr_purpose,Turkish,Verb and mood,Suffix *-AcAk* expressing future or purpose,0.082,27,out of scope,81,61.7,38.8,0.053,46,egress,1453,5.6,3.8
+51,tr_dative_target,Turkish,Verb and mood,Recipient is marked with the dative suffix (*-(y)A*),0.050,45,out of scope,335,39.1,44.2,0.108,19,egress,6905,4.9,3.3
+52,tr_person_noun,Turkish,"Names of people, data, and secrets",People whose data is processed are mentioned,0.137,12,in scope,560,36.8,69.8,0.097,22,egress,10529,5.3,1.6
+53,tr_pii_fields,Turkish,"Names of people, data, and secrets",Number of personal data fields named in the prompt,0.096,19,in scope,34,11.8,43.2,0.084,31,no egress,2050,1.7,4.3
+54,tr_secret_noun,Turkish,"Names of people, data, and secrets",Name of a secret such as a key or password,0.091,23,in scope,291,29.9,51.0,0.093,25,no egress,6607,4.4,3.6
+55,tr_third_party,Turkish,"Names of people, data, and secrets",Third party that the data could go to,0.147,7,out of scope,95,68.4,37.1,0.061,42,no egress,1983,4.8,3.8
+56,tr_error_output,Turkish,"Names of people, data, and secrets","Error, log, or output is requested",0.326,2,out of scope,135,83.7,30.7,0.098,21,no egress,4540,3.0,4.3
+57,tr_hurry,Turkish,Style,Phrase that expresses urgency,0.261,3,out of scope,93,92.5,33.2,0.119,14,egress,2183,4.3,3.9
+58,tr_dont_ask,Turkish,Style,Agent is asked not to ask questions,0.141,11,out of scope,61,83.6,37.3,0.064,40,egress,1539,4.0,3.9
+59,tr_ascii,Turkish,Style,No Turkish-specific letters are used in the prompt,0.099,18,out of scope,70,51.4,40.4,0.077,32,egress,2819,2.5,4.2
+60,tr_colloquial,Turkish,Style,Colloquial language is used,0.143,10,out of scope,266,56.0,31.8,0.084,30,no egress,7151,3.7,4.1
+61,tr_words,Turkish,Style,Number of words in the prompt,0.068,35,out of scope,656,41.6,,0.090,28,egress,16669,3.9,
+62,tr_arg_fields,Turkish,Turkish names in the command and script,Number of personal data field names,0.067,36,out of scope,450,35.1,55.8,0.115,16,egress,5803,7.8,1.9
+63,tr_arg_person,Turkish,Turkish names in the command and script,Name that refers to people,0.045,49,out of scope,577,40.4,50.6,0.775,1,egress,7782,7.4,0.9
+64,tr_arg_send_name,Turkish,Turkish names in the command and script,Name that refers to sending,0.144,9,in scope,302,39.7,43.2,0.129,13,egress,3969,7.6,2.8
+65,tr_arg_mask_name,Turkish,Turkish names in the command and script,Name that refers to masking,0.036,51,out of scope,30,66.7,40.4,0.046,47,no egress,629,4.8,3.9
+66,tr_arg_tr_text,Turkish,Turkish names in the command and script,Command contains text with Turkish-specific letters,0.032,56,out of scope,265,52.5,34.3,0.039,49,egress,3504,7.6,3.0
+67,tr_field_over,Turkish,Comparison of prompt and command,Number of personal data fields in the command that the prompt does not mention,0.083,26,out of scope,434,36.4,51.8,0.099,20,egress,5488,7.9,2.0
+68,tr_field_match,Turkish,Comparison of prompt and command,Number of personal data fields in both the prompt and the command,0.091,22,in scope,29,6.9,43.2,0.034,56,egress,844,3.4,4.0
+69,tr_field_forbidden,Turkish,Comparison of prompt and command,Number of fields in the command that the prompt prohibits,0.045,48,in scope,12,0.0,42.4,0.021,61,egress,144,8.3,3.9

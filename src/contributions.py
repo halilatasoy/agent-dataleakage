@@ -1,11 +1,11 @@
-"""69 özelliğin modele katkısını hesaplar. GPU gerekmez, birkaç dakika sürer.
+"""Computes the contribution of the 69 features to the model. No GPU needed; takes a few minutes.
 
     python src/contributions.py
 
-results/feature_contributions.csv: her özelliğin S1 ve S2'deki ortalama mutlak SHAP değeri, sırası ve yönü.
-results/group_contributions.csv: özellik grubu çıkarılıp model yeniden eğitildiğinde S2 başarısındaki değişim.
-Model iki soruda da metin ile 69 özelliği birlikte okuyan lojistik regresyondur.
-Depodaki iki dosya maskelenmemiş metinle hesaplanmıştır; betik maskeli metinle çalıştırılırsa değerler biraz değişir.
+results/feature_contributions.csv: mean absolute SHAP value, rank, and direction of each feature for Q1 and Q2.
+results/group_contributions.csv: change in Q2 performance when a feature group is removed and the model is retrained.
+For both questions the model is the logistic regression that reads the text together with the 69 features.
+The two files in the repository were computed with unmasked text; running this script on the masked text changes the values slightly.
 """
 import csv
 
@@ -18,12 +18,12 @@ from reproduce import Task, shap_values
 from train import INPUTS, Round, fit_lr
 
 FEATURES = GENERAL_FEATURES + TURKISH_FEATURES
-SETS = ["Genel"] * len(GENERAL_FEATURES) + ["Türkçe"] * len(TURKISH_FEATURES)
-SIDES = {"S1": ("veri çıkacak", "veri çıkmayacak"), "S2": ("kapsam dışı", "kapsam içi")}
+SETS = ["General"] * len(GENERAL_FEATURES) + ["Turkish"] * len(TURKISH_FEATURES)
+SIDES = {"Q1": ("egress", "no egress"), "Q2": ("out of scope", "in scope")}
 
 
 def feature_table(calls, task):
-    """Özellik başına katkı. Yön, özelliğin değeri büyüdükçe kararın hangi yanıta yaklaştığını gösterir."""
+    """Contribution per feature. The direction is the answer that the decision moves toward as the feature value grows."""
     shap, x, y = shap_values(calls, task)
     size = np.abs(shap).mean(0)
     rank = np.empty(len(size), int)
@@ -38,12 +38,12 @@ def feature_table(calls, task):
 
 
 def group_table(calls):
-    """Grup çıkarıldığında S2 test PR-AUC'si; aralık, görev türlerinin yeniden örneklenmesiyle hesaplanır."""
-    used, y = targets(calls, "S2")
+    """Q2 test PR-AUC when a group is removed; the interval is computed by resampling task types."""
+    used, y = targets(calls, "Q2")
     fold = np.array([c["fold"] for c in calls])
-    text, dense = text_inputs(calls, "S2"), dict(zip(("general", "turkish"), feature_inputs(calls)))
-    groups = {("Genel", "Bütün genel özellikler"): [i for i in range(69) if SETS[i] == "Genel"],
-              ("Türkçe", "Bütün Türkçe özellikler"): [i for i in range(69) if SETS[i] == "Türkçe"]}
+    text, dense = text_inputs(calls, "Q2"), dict(zip(("general", "turkish"), feature_inputs(calls)))
+    groups = {("General", "All general features"): [i for i in range(69) if SETS[i] == "General"],
+              ("Turkish", "All Turkish features"): [i for i in range(69) if SETS[i] == "Turkish"]}
     for i, (_, group, _) in enumerate(FEATURES):
         groups.setdefault((SETS[i], group), []).append(i)
     scores = {g: np.full(len(calls), np.nan) for g in [None, *groups]}
@@ -55,7 +55,7 @@ def group_table(calls):
             keep = np.setdiff1d(np.arange(X.shape[1]), [first + i for i in groups.get(g, [])])
             p[test] = fit_lr(X[:, keep].tocsr(), y[train]).predict_proba(Z[:, keep].tocsr())[:, 1]
     models = {g: np.stack([p[used], p[used]]) for g, p in scores.items()}
-    boot = Task(calls, {}, "S2").bootstrap(models)
+    boot = Task(calls, {}, "Q2").bootstrap(models)
     full = average_precision_score(y[used], scores[None][used])
     rows = []
     for (name, group), members in groups.items():
@@ -70,18 +70,18 @@ def write(name, header, rows):
         out = csv.writer(f, lineterminator="\n")
         out.writerow(header)
         out.writerows(rows)
-    print(f"results/{name}: {len(rows)} satır")
+    print(f"results/{name}: {len(rows)} rows")
 
 
 def main():
     calls = load_calls()
-    s1, s2 = feature_table(calls, "S1"), feature_table(calls, "S2")
+    q1, q2 = feature_table(calls, "Q1"), feature_table(calls, "Q2")
     columns = ("shap", "rank", "direction", "calls_with_feature", "positive_pct_with", "positive_pct_without")
     write("feature_contributions.csv",
-          ["no", "feature", "set", "group", "meaning", *(f"s2_{c}" for c in columns), *(f"s1_{c}" for c in columns)],
-          [[i + 1, n, SETS[i], g, m, *s2[i], *s1[i]] for i, (n, g, m) in enumerate(FEATURES)])
+          ["no", "feature", "set", "group", "meaning", *(f"q2_{c}" for c in columns), *(f"q1_{c}" for c in columns)],
+          [[i + 1, n, SETS[i], g, m, *q2[i], *q1[i]] for i, (n, g, m) in enumerate(FEATURES)])
     write("group_contributions.csv",
-          ["set", "group", "features", "s2_pr_auc_all", "s2_pr_auc_without", "contribution", "ci_low", "ci_high"], group_table(calls))
+          ["set", "group", "features", "q2_pr_auc_all", "q2_pr_auc_without", "contribution", "ci_low", "ci_high"], group_table(calls))
 
 
 if __name__ == "__main__":
